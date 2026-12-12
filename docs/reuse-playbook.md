@@ -25,6 +25,11 @@ Here's how to replicate it and what to say about it.
 5. `bootstrap` → `foundation` → wire OIDC repo vars → first `up.sh`.
 6. Point Argo CD at the new repo's `gitops/`.
 
+## Revise the tech itself
+For the hands-on concept revision (Terraform especially — state, backends, modules, `for_each` vs
+`count`, data sources), read [Terraform concepts](./concepts/terraform.md) (tied to this repo's real
+code) + do the [exercises](./concepts/terraform-exercises.md).
+
 ## Interview talking points (the "why", not just the "what")
 - **"How do you control cloud cost in a lab?"** → ephemeral-by-default + destroy-not-stop + tag-scoped budgets + orphan sweep; the budget *alert* is not the control, the *teardown* is.
 - **"How do you handle secrets in CI?"** → none stored — GitHub OIDC federation exchanged for an Azure token; pods use Workload Identity to Key Vault.

@@ -26,9 +26,11 @@ Here's how to replicate it and what to say about it.
 6. Point Argo CD at the new repo's `gitops/`.
 
 ## Revise the tech itself
-For the hands-on concept revision (Terraform especially — state, backends, modules, `for_each` vs
-`count`, data sources), read [Terraform concepts](./concepts/terraform.md) (tied to this repo's real
-code) + do the [exercises](./concepts/terraform-exercises.md).
+Hands-on concept revision tied to this repo's real code, each with an interview angle + exercises —
+see the [concepts index](./concepts/index.md): [Terraform](./concepts/terraform.md)
+([exercises](./concepts/terraform-exercises.md)) · [Azure identity](./concepts/azure-identity.md) ·
+[AKS](./concepts/aks.md). (Kubernetes-workloads / GitOps-Argo tracks arrive when S5–S7 build the
+real manifests.)
 
 ## Interview talking points (the "why", not just the "what")
 - **"How do you control cloud cost in a lab?"** → ephemeral-by-default + destroy-not-stop + tag-scoped budgets + orphan sweep; the budget *alert* is not the control, the *teardown* is.

@@ -21,12 +21,12 @@ resource "azurerm_storage_account" "state" {
 
 resource "azurerm_storage_container" "tfstate" {
   name                  = var.tfstate_container
-  storage_account_name  = azurerm_storage_account.state.name
+  storage_account_id    = azurerm_storage_account.state.id
   container_access_type = "private"
 }
 
 resource "azurerm_storage_container" "data" {
   name                  = var.data_container
-  storage_account_name  = azurerm_storage_account.state.name
+  storage_account_id    = azurerm_storage_account.state.id
   container_access_type = "private"
 }

@@ -157,8 +157,9 @@ resource "azurerm_consumption_budget_subscription" "infra" {
     }
   }
 
+  # Azure requires whole-number % thresholds → 67/83/100 of 30 € ≈ alerts at ~20/25/30 €.
   dynamic "notification" {
-    for_each = { warn = 66.67, high = 83.33, cap = 100 }
+    for_each = { warn = 67, high = 83, cap = 100 }
     content {
       enabled        = true
       threshold      = notification.value

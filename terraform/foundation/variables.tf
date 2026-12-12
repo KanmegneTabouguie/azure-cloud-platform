@@ -36,7 +36,7 @@ variable "key_vault_name" {
 
 variable "dns_zone_name" {
   type        = string
-  default     = "azlab.devandre.sbs"
+  default     = "azlab.kanmegne.com"
   description = "A (sub)domain you control + delegate to this Azure DNS zone's name servers."
 }
 

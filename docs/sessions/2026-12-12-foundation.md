@@ -20,7 +20,7 @@ the gotchas we hit (the useful part).
 - RG `rg-platform-foundation` + `vnet-lab` / `snet-aks-nodes` / `nsg-aks-nodes`
 - **ACR** `acrkanmegnelab` (`acrkanmegnelab.azurecr.io`, Basic)
 - **Key Vault** `kv-kanmegne-lab` (RBAC auth)
-- **DNS zone** `azlab.devandre.sbs`
+- **DNS zone** `azlab.kanmegne.com`
 - Entra **group `lab-admins`** + the **GitHub OIDC** app/SP + 2 federated creds (main + PR)
 - CI SP role assignments: **Contributor** + **User Access Administrator** (subscription scope)
 - `rg-ai-tokens` + budgets (infra 30 € @ 67/83/100 % ≈ 20/25/30 · tokens 20 €)
@@ -51,15 +51,18 @@ the gotchas we hit (the useful part).
    removed in provider v5). **Fix:** switched both containers to `storage_account_id`. `[verified]`
 
 ## Remaining manual step (your action)
-**Delegate DNS** — add these NS records for `azlab` at the `devandre.sbs` registrar/Cloudflare
-(DNS-only / grey-cloud), so cert-manager DNS-01 + external-dns work at S5:
+**Delegate DNS** — the zone was renamed `azlab.devandre.sbs` → `azlab.kanmegne.com` this session (we
+moved to **kanmegne.com**), so it got a **new** Azure NS set. Add these NS records for `azlab` at the
+`kanmegne.com` DNS (DNS-only / grey-cloud), so cert-manager DNS-01 + external-dns work at S5:
 ```
-ns1-09.azure-dns.com.
-ns2-09.azure-dns.net.
-ns3-09.azure-dns.org.
-ns4-09.azure-dns.info.
+ns1-07.azure-dns.com.
+ns2-07.azure-dns.net.
+ns3-07.azure-dns.org.
+ns4-07.azure-dns.info.
 ```
-Verify later: `nslookup -type=NS azlab.devandre.sbs` → returns the Azure NS.
+NS sets are **per-zone** — if the zone is ever recreated, re-read them:
+`az network dns zone show -g rg-platform-foundation -n azlab.kanmegne.com --query nameServers -o tsv`.
+Verify: `dig NS azlab.kanmegne.com +short` → returns the four `ns*-07.azure-dns.*`.
 
 ## Cost now `[verified]`
 Permanent floor started (~5 €/mo — mostly ACR). **No cluster running → no node spend.**

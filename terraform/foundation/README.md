@@ -33,5 +33,5 @@ terraform apply
 
 After apply: set the GitHub repo variable `AZURE_CLIENT_ID` = `terraform output github_oidc_client_id`
 (+ `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`) and add yourself to the `lab-admins` Entra group.
-**DNS delegation:** point `azlab.devandre.sbs` NS records (at your registrar/Cloudflare) to the zone's
+**DNS delegation:** point `azlab.kanmegne.com` NS records (at your registrar/Cloudflare) to the zone's
 name servers (`terraform output` → the zone, then `az network dns zone show ... -o json`).

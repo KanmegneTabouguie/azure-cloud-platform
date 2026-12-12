@@ -21,7 +21,7 @@ cat > terraform.tfvars <<EOF        # gitignored
 subscription_id = "fd0b9d4a-..."
 acr_name        = "acrkanmegnelab"            # globally unique
 key_vault_name  = "kv-kanmegne-lab"           # globally unique (3-24)
-dns_zone_name   = "azlab.devandre.sbs"        # a (sub)domain you control
+dns_zone_name   = "azlab.kanmegne.com"        # a (sub)domain you control
 EOF
 terraform init \
   -backend-config="resource_group_name=rg-platform-state" \
@@ -55,13 +55,13 @@ az ad group member add --group lab-admins --member-id "$(az ad signed-in-user sh
 
 ## 5. Delegate DNS to the Azure zone
 ```bash
-az network dns zone show -g rg-platform-foundation -n azlab.devandre.sbs \
+az network dns zone show -g rg-platform-foundation -n azlab.kanmegne.com \
   --query nameServers -o tsv
 # → add these 4 NS records for `azlab` at your registrar / Cloudflare (DNS-only / grey cloud)
 ```
 
 ## 6. Seed the wildcard TLS cert (issued once, reused daily)
-Issue `*.azlab.devandre.sbs` via DNS-01 once, export it, and store it in Key Vault so each morning ESO
+Issue `*.azlab.kanmegne.com` via DNS-01 once, export it, and store it in Key Vault so each morning ESO
 restores it **before** cert-manager starts (no daily re-issue → no Let's Encrypt rate limit). Detail in
 [session-lifecycle](./session-lifecycle.md) §TLS. (For throwaway testing, the LE **staging** issuer.)
 
@@ -69,5 +69,5 @@ restores it **before** cert-manager starts (no daily re-issue → no Let's Encry
 - [ ] `rg-platform-state`, `rg-platform-foundation`, `rg-ai-tokens` exist; no cluster yet.
 - [ ] `gh variable list -R KanmegneTabouguie/azure-cloud-platform` shows the 3 AZURE_* vars.
 - [ ] You're a member of `lab-admins`.
-- [ ] `nslookup -type=NS azlab.devandre.sbs` returns the Azure name servers.
+- [ ] `nslookup -type=NS azlab.kanmegne.com` returns the Azure name servers.
 - [ ] Budgets exist (infra 30 @ 20/25/30; tokens 20). **No cluster running → €0.**

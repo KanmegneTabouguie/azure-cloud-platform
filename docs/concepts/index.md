@@ -16,6 +16,7 @@ that's the learning contract (no generic textbook filler).
 | [Landing zone](./landing-zone.md) | ✅ ready | `foundation` (the lab-scale landing zone — identity/network/security/governance as code) |
 | [Azure identity](./azure-identity.md) | ✅ ready | `foundation` (GitHub OIDC, Entra, RBAC) + `modules/aks` (Workload Identity, AAD RBAC, AcrPull) |
 | [AKS (cluster/infra)](./aks.md) | ✅ ready | `modules/aks` (node pools, Spot, CNI Overlay+Cilium, autoscaler) |
+| [Networking](./networking.md) | ✅ ready | `foundation` (VNet/subnet/NSG) + `modules/aks` (CNI Overlay+Cilium, cidrs) |
 | Kubernetes (workload layer) | ⏳ after **S7** | `workloads/` (Deployments/Services/Ingress/HPA/PDB — not built yet) |
 | GitOps / Argo CD | ⏳ after **S5** | `platform/` + `gitops/` (app-of-apps — not built yet) |
 | Observability (Prometheus/Grafana) | ⏳ after **S6** | `platform/observability/` |

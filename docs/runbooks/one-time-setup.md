@@ -39,9 +39,13 @@ cd ../foundation
 gh variable set AZURE_CLIENT_ID       -R KanmegneTabouguie/azure-cloud-platform -b "$(terraform output -raw github_oidc_client_id)"
 gh variable set AZURE_TENANT_ID       -R KanmegneTabouguie/azure-cloud-platform -b "$(terraform output -raw tenant_id)"
 gh variable set AZURE_SUBSCRIPTION_ID -R KanmegneTabouguie/azure-cloud-platform -b "fd0b9d4a-..."
+# backend state (so lab-up/down/nightly-destroy can init the remote backend in CI):
+gh variable set TFSTATE_RESOURCE_GROUP  -R KanmegneTabouguie/azure-cloud-platform -b "rg-platform-state"
+gh variable set TFSTATE_STORAGE_ACCOUNT -R KanmegneTabouguie/azure-cloud-platform -b "<bootstrap SA>"
 ```
 These are **variables, not secrets** — `azure/login@v2` exchanges the GitHub OIDC token for an Azure
-token; no client secret ever exists.
+token; no client secret ever exists. The `lab-up`/`lab-down`/`nightly-destroy`/`cost-report`
+workflows go live the moment these vars exist (the `terraform-plan` PR gate already runs without them).
 
 ## 4. Grant yourself cluster-admin (local accounts are off)
 ```bash

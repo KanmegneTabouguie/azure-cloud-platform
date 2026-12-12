@@ -18,7 +18,7 @@ that's the learning contract (no generic textbook filler).
 | Kubernetes (workload layer) | ⏳ after **S7** | `workloads/` (Deployments/Services/Ingress/HPA/PDB — not built yet) |
 | GitOps / Argo CD | ⏳ after **S5** | `platform/` + `gitops/` (app-of-apps — not built yet) |
 | Observability (Prometheus/Grafana) | ⏳ after **S6** | `platform/observability/` |
-| CI/CD (GitHub Actions + OIDC) | ⏳ after **step 4** | `.github/workflows/` |
+| CI/CD (GitHub Actions + OIDC) | 🟡 code shipped (step 4) — track doc next | `.github/workflows/` (terraform-plan · lab-up/down · nightly-destroy · cost-report) |
 
 **How to revise:** pick a ✅ track → read a concept → open the cited file → do the exercise. When the
 ⏳ tracks' code lands (per the [roadmap](../learning-roadmap.md)), they get the same treatment.

@@ -1,0 +1,31 @@
+name: Terraform Plan
+
+# PR gate: format + validate every Terraform root. No cloud, no secrets, always runnable (€0).
+# The real cloud `plan` activates once foundation is applied + the AZURE_* repo vars are set
+# (then lab-up/down exercise apply/destroy). See docs/runbooks/one-time-setup.md.
+on:
+  pull_request:
+    paths: ['terraform/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        dir: [bootstrap, foundation, clusters/primary]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+      - name: fmt
+        run: terraform -chdir=terraform/${{ matrix.dir }} fmt -check -recursive
+      - name: init (no backend)
+        run: terraform -chdir=terraform/${{ matrix.dir }} init -backend=false -input=false
+      - name: validate
+        run: terraform -chdir=terraform/${{ matrix.dir }} validate

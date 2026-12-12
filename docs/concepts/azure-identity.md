@@ -137,6 +137,43 @@ coarser. Trade-off: RBAC propagation can lag a few seconds.
 
 ---
 
+## Deep dives (asked a lot)
+
+### Managed identity vs Service principal (the #1 confusion)
+Both are **non-human identities** in Entra. The difference is **who manages the credential**:
+- **Service principal** (from an **app registration**): *you* create it and historically manage a
+  **client secret/certificate** — a credential that can leak, expire, needs rotation. For **external**
+  or cross-tenant apps. *Here:* the **GitHub Actions** identity is an app reg + SP — but with **no
+  secret** (we federate via OIDC instead).
+- **Managed identity**: Azure **creates and manages the credential for you** (nothing to store or
+  rotate) — only for workloads **running in/through Azure**. Two kinds: **system-assigned** (1:1 with
+  one resource's lifecycle) and **user-assigned** (standalone, reusable). *Here:* the cluster's
+  `SystemAssigned` identity, the **kubelet identity** (AcrPull), and the **user-assigned** identities
+  for eso/app/cert-manager/external-dns.
+- **Rule of thumb:** in Azure → **managed identity**; external (GitHub) → **app reg + federation**.
+  Either way, **avoid client secrets**.
+
+### RBAC scopes (where a role applies)
+A role assignment = **{ who (principal) · what (role) · where (scope) }**. **Scope** inherits
+**downward**: `management group → subscription → resource group → resource`. Assign at the
+**narrowest** scope that works.
+- *Here:* CI SP = Contributor + User Access Administrator at **subscription** scope (broad — lab);
+  workload roles are scoped to a **single resource** — *Key Vault Secrets User* on the **Key Vault
+  id**, *DNS Zone Contributor* on the **zone id**, *AcrPull* on the **ACR id**. That contrast is the
+  least-privilege lesson in one file.
+- A **role** = a set of `actions`/`dataActions` (e.g. AcrPull = pull images). Built-in vs **custom**.
+
+### What exactly is the "OIDC issuer"?
+OIDC (OpenID Connect) = an identity layer on OAuth2. An **issuer** is the **URL that mints + signs
+identity tokens** and publishes its signing keys at `<issuer>/.well-known/openid-configuration`.
+Federation = *"trust tokens from issuer X with subject Y."*
+- Two issuers here: **GitHub's** (`https://token.actions.githubusercontent.com`) trusted by the CI
+  app reg; and **the AKS cluster's own** issuer (`oidc_issuer_url`, from `oidc_issuer_enabled`)
+  trusted by the workload managed identities. A pod's projected SA token is **signed by the cluster
+  issuer**; Azure validates it against that issuer's published keys.
+- **A new cluster = a new issuer URL** → the pod federated-credentials must be recreated per cluster
+  (why they live in `modules/aks`, not `foundation`).
+
 ## Gaps — identity concepts to also revise (not used here yet)
 - **PIM** (Privileged Identity Management) — just-in-time elevation of the admin group.
 - **Conditional Access** — MFA/device/location policies.

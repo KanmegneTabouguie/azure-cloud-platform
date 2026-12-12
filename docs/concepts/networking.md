@@ -78,6 +78,22 @@ They **stack** — an NSG (L3/L4) is not a NetworkPolicy (pod-level) is not a WA
 - **service_cidr vs pod_cidr:** "ClusterIP (virtual service) range vs real pod IP range — must not
   overlap."
 
+## Deep dive — Cilium / eBPF
+
+- **eBPF** = a Linux kernel technology that runs small, sandboxed programs **inside the kernel** on
+  events (network packets, syscalls) — no kernel modules, no per-packet userspace proxy. Fast +
+  programmable.
+- **Cilium** = a CNI built on eBPF: it does pod networking, **NetworkPolicy** enforcement (L3/L4, and
+  L7 with Cilium policies), service load-balancing, and observability (**Hubble**) — **in-kernel via
+  eBPF instead of iptables**.
+- *Here:* AKS is `network_data_plane = "cilium"` + `network_policy = "cilium"` (with CNI Overlay) →
+  the dataplane and pod-to-pod policy run on eBPF.
+- **vs kube-proxy/iptables:** eBPF scales better (no long linear iptables chains) and enables richer
+  policy + visibility. **vs an NSG:** Cilium is **inside** the cluster at **pod** level; the NSG is at
+  the **subnet** (L3/L4) — see the layering table above.
+- **Interview:** *"Cilium is an eBPF-based CNI — pod networking, NetworkPolicy and LB done in-kernel
+  via eBPF rather than iptables; faster and observable via Hubble."*
+
 ## Gaps — networking to also revise (not in this lab yet)
 - **Private cluster** (no public API server) + **Private Endpoints / Private Link**.
 - **Hub-and-spoke** topology + VNet **peering** (vs our single VNet).

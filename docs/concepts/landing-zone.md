@@ -14,8 +14,27 @@ A **landing zone** is the **pre-configured, secured, governed cloud environment 
 workloads "**land**" into ready-made guardrails instead of each team bootstrapping (and
 misconfiguring) their own.
 
-**Analogy:** a *serviced plot of land* — roads, water, electricity, zoning already in — before you
-build houses. You lay the foundation **once**; every workload inherits it.
+## Analogy — the airport (where the name literally comes from)
+
+A landing zone is a whole **airport prepared before the planes arrive** — not just the runway. The
+planes (workloads) *land* into it and operate safely because everything is already in place:
+
+| Airport | Landing zone | In `foundation` |
+|---|---|---|
+| **Runway** | network + compute | VNet / subnet / NSG |
+| **Control tower** | governance / rules | budgets + tags (+ Azure Policy at scale) |
+| **Customs & security** | identity — who may enter | Entra + OIDC + Key Vault + RBAC (no secrets) |
+| **Refuelling** | shared services | ACR (images) + Key Vault (secrets) |
+| **Airport layout** | resource organization | resource groups + tag convention |
+| **Airport budget** | cost control | budgets 20/25/30 |
+
+"Land **without trouble**" = the **guardrails are already there** (secure / governed / compliant by
+default) — the plane doesn't land on a vacant field and build its own customs. You build the airport
+**once** → every plane benefits; you don't re-lay the runway per plane. And crucially: **the airport
+is permanent, the planes (clusters) come and go** — which is exactly why `foundation` survives every
+`destroy`.
+
+*(Simpler alt: a **serviced plot of land** — roads, water, zoning already in — before you build houses.)*
 
 ## Where it is in this repo
 

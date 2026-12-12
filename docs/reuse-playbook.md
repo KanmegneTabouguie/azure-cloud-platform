@@ -17,6 +17,8 @@ Here's how to replicate it and what to say about it.
 | **Two-budget FinOps** | infra vs tokens, tag-scoped, alerts that only warn (destroy is the guard) | ADR-0004 |
 | **Docs-as-code** | plan/ADRs/runbooks in Git, rendered to a site | `docs/` + `website/` |
 
+> **Full step-by-step (copy-paste, company-agnostic):** [Reproduction Playbook — build it from zero](./runbooks/build-from-zero.md). The checklist below is the quick version.
+
 ## Replicate for a new project (~1 hour)
 1. Copy `terraform/{bootstrap,foundation,modules}` + `scripts/` + `docs/` skeleton.
 2. Rename the repo + update the OIDC `github_repo` subject in `foundation`.

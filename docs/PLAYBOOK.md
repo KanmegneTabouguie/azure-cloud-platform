@@ -5,7 +5,8 @@
 > ADRs: [0001 cadrage](./adr/0001-cadrage-decisions.md) · [0002 substrates](./adr/0002-three-substrates.md) · [0003 architecture](./adr/0003-hybrid-aks-architecture.md) · [0004 cost](./adr/0004-cost-and-budget-model.md). Personal FR quick-ref: [operator-notes](./operator-notes.md).
 
 ## How to use this
-- **First time ever** → do the [one-time setup](./runbooks/one-time-setup.md) once (bootstrap + foundation + GitHub OIDC + DNS delegation).
+- **Rebuild the whole thing from zero (for a company/startup)** → the [reproduction playbook](./runbooks/build-from-zero.md) — end-to-end, company-agnostic, with the real gotchas.
+- **First time ever (this lab)** → do the [one-time setup](./runbooks/one-time-setup.md) once (bootstrap + foundation + GitHub OIDC + DNS delegation).
 - **Every lab day** → follow [the daily session](./runbooks/session-lifecycle.md) (morning up → work → evening down).
 - **Something broke** → [troubleshooting](./runbooks/troubleshooting.md) (symptom → fix).
 - **Reusing this for a new project / interview** → [reuse playbook](./reuse-playbook.md).

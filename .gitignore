@@ -1,0 +1,20 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+# tfvars may hold ids/secrets — commit only the examples + the non-secret profiles
+terraform.tfvars
+*.auto.tfvars
+!profiles/*.tfvars
+.terraform.lock.hcl
+
+# Azure / kube creds
+*.pem
+kubeconfig*
+.azure/
+
+# OS
+.DS_Store

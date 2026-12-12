@@ -1,14 +1,16 @@
-# plateforme profile — B2s system + Spot app pool (Argo CD, observability, enterprise/startup workloads).
-# ~1.3 €/session with Spot. Copy to briques.tfvars (enable_apps_pool=false) / ai.tfvars (bigger apps VM).
-# subscription_id is read from terraform.tfvars (gitignored) — not here.
-resource_group_name = "rg-aks-lab-primary"
+# plateforme — DEFAULT for workload days (S7-S11): platform pool + Spot workload pool 0->3 + fallback 0-1.
+# subscription_id + foundation_state_storage_account go in terraform.tfvars (gitignored).
 cluster_name        = "aks-lab-primary"
+resource_group_name = "rg-aks-lab-primary"
 location            = "francecentral"
 
-system_vm_size   = "Standard_B2s"
-enable_apps_pool = true
-apps_vm_size     = "Standard_D2as_v5"
-apps_min_count   = 0
-apps_max_count   = 3
+platform_vm_size    = "Standard_D2as_v5"
+platform_node_count = 2
 
-# admin_group_object_ids = ["<lab-admins Entra group object id>"]
+enable_workload_pool = true
+workload_vm_size     = "Standard_D2as_v5"
+workload_min_count   = 0
+workload_max_count   = 3
+
+enable_fallback_pool = true
+os_disk_size_gb      = 32

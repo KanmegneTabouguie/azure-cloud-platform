@@ -4,15 +4,8 @@ variable "subscription_id" {
 }
 
 variable "location" {
-  type        = string
-  description = "Azure region."
-  default     = "francecentral"
-}
-
-variable "resource_group_name" {
-  type        = string
-  description = "RG for the EPHEMERAL cluster (destroyed each session — keep it separate from the foundation RG)."
-  default     = "rg-aks-lab-primary"
+  type    = string
+  default = "francecentral"
 }
 
 variable "cluster_name" {
@@ -20,49 +13,70 @@ variable "cluster_name" {
   default = "aks-lab-primary"
 }
 
+variable "resource_group_name" {
+  type        = string
+  default     = "rg-aks-lab-primary"
+  description = "EPHEMERAL RG (tagged layer=ephemeral by the module) — down.sh only destroys this tag."
+}
+
 variable "kubernetes_version" {
-  type        = string
-  description = "Leave null to take the AKS default for the region."
-  default     = null
-}
-
-# --- sizing (per profile tfvars) ---
-variable "system_vm_size" {
-  type        = string
-  description = "System pool VM (B2s = cheapest viable; 8 GB nodes for obs-heavy profiles)."
-  default     = "Standard_B2s"
-}
-
-variable "apps_vm_size" {
-  type        = string
-  description = "Spot app pool VM."
-  default     = "Standard_D2as_v5"
-}
-
-variable "apps_min_count" {
-  type    = number
-  default = 0
-}
-
-variable "apps_max_count" {
-  type    = number
-  default = 3
-}
-
-variable "enable_apps_pool" {
-  type        = bool
-  description = "briques profile = false (system pool only); plateforme/ai = true."
-  default     = true
-}
-
-variable "admin_group_object_ids" {
-  type        = list(string)
-  description = "Entra group object IDs granted cluster-admin via Azure RBAC (lab-admins)."
-  default     = []
+  type    = string
+  default = null
 }
 
 variable "ttl_hours" {
-  type        = number
-  description = "Informational tag — the session length; the box is destroyed well within it."
-  default     = 8
+  type    = number
+  default = 8
+}
+
+# --- sizing (set per profile tfvars) ---
+variable "platform_vm_size" {
+  type    = string
+  default = "Standard_D2as_v5"
+}
+variable "platform_node_count" {
+  type    = number
+  default = 2
+}
+variable "enable_workload_pool" {
+  type    = bool
+  default = true
+}
+variable "workload_vm_size" {
+  type    = string
+  default = "Standard_D2as_v5"
+}
+variable "workload_min_count" {
+  type    = number
+  default = 0
+}
+variable "workload_max_count" {
+  type    = number
+  default = 3
+}
+variable "enable_fallback_pool" {
+  type    = bool
+  default = true
+}
+variable "os_disk_size_gb" {
+  type    = number
+  default = 32
+}
+
+# --- foundation remote state (azurerm backend; SA from bootstrap) ---
+variable "foundation_state_resource_group" {
+  type    = string
+  default = "rg-platform-state"
+}
+variable "foundation_state_storage_account" {
+  type        = string
+  description = "The bootstrap storage account name (terraform.tfvars)."
+}
+variable "foundation_state_container" {
+  type    = string
+  default = "tfstate"
+}
+variable "foundation_state_key" {
+  type    = string
+  default = "foundation.tfstate"
 }

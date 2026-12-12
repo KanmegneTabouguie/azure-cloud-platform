@@ -1,3 +1,9 @@
+---
+slug: /
+title: Master Plan
+sidebar_position: 1
+---
+
 # Azure Cloud Platform — Master Plan
 
 > **Canonical overview** of the ephemeral AKS lab. Detail lives in sibling docs:

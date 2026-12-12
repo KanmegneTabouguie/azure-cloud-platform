@@ -1,13 +1,14 @@
 terraform {
-  required_version = ">= 1.5"
+  required_version = ">= 1.5.0"
   required_providers {
     azurerm = {
       source  = "hashicorp/azurerm"
       version = "~> 4.0"
     }
   }
-  # [next] backend "azurerm" → state in the permanent foundation's storage account.
-  # For now: local state (scaffold). The cluster is ephemeral; its state is recreated each session.
+  # Partial backend — init with -backend-config (SA from bootstrap, key=primary.tfstate);
+  # validate with -backend=false.
+  backend "azurerm" {}
 }
 
 provider "azurerm" {

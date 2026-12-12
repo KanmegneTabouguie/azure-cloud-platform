@@ -1,0 +1,23 @@
+/* Green palette — portfolio docs site. */
+:root {
+  --ifm-color-primary: #2e7d32;
+  --ifm-color-primary-dark: #296e2d;
+  --ifm-color-primary-darker: #27682a;
+  --ifm-color-primary-darkest: #205523;
+  --ifm-color-primary-light: #338c37;
+  --ifm-color-primary-lighter: #35923a;
+  --ifm-color-primary-lightest: #3ca041;
+  --ifm-code-font-size: 95%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.1);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #4caf50;
+  --ifm-color-primary-dark: #43a047;
+  --ifm-color-primary-darker: #3d9440;
+  --ifm-color-primary-darkest: #2e7d32;
+  --ifm-color-primary-light: #5cb85f;
+  --ifm-color-primary-lighter: #66bd69;
+  --ifm-color-primary-lightest: #80c883;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}

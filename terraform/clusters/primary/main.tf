@@ -1,102 +1,66 @@
-# =============================================================================
-# EPHEMERAL AKS cluster — applied at session start, destroyed at session end.
-# Free tier · Azure CNI Overlay + Cilium · Workload Identity · Entra RBAC (local accounts OFF) ·
-# B2s system pool · optional Spot app pool (autoscale 0-3). Budget guard = destroy, not stop.
-# =============================================================================
+# EPHEMERAL primary cluster — reads foundation outputs via remote state, renders via modules/aks.
+# apply at session start, destroy at end. Cost stays €0 when down.
+
+data "terraform_remote_state" "foundation" {
+  backend = "azurerm"
+  config = {
+    resource_group_name  = var.foundation_state_resource_group
+    storage_account_name = var.foundation_state_storage_account
+    container_name       = var.foundation_state_container
+    key                  = var.foundation_state_key
+    use_azuread_auth     = true
+  }
+}
 
 locals {
+  f = data.terraform_remote_state.foundation.outputs
   tags = {
     project = "azure-cloud-platform"
-    profile = basename(trimsuffix(try(var.resource_group_name, "lab"), ""))
-    owner   = "kanmegne"
-    ttl     = "${var.ttl_hours}h"
-    managed = "terraform"
     layer   = "ephemeral"
+    managed = "terraform"
+    cluster = "primary"
+    ttl     = "${var.ttl_hours}h"
   }
 }
 
-resource "azurerm_resource_group" "primary" {
-  name     = var.resource_group_name
-  location = var.location
-  tags     = local.tags
-}
+module "aks" {
+  source = "../../modules/aks"
 
-resource "azurerm_kubernetes_cluster" "primary" {
-  name                = var.cluster_name
-  location            = azurerm_resource_group.primary.location
-  resource_group_name = azurerm_resource_group.primary.name
-  dns_prefix          = var.cluster_name
+  cluster_name        = var.cluster_name
+  resource_group_name = var.resource_group_name
+  location            = var.location
   kubernetes_version  = var.kubernetes_version
+  tags                = local.tags
 
-  sku_tier = "Free" # no SLA — fine under 10 nodes; Standard (paid) only for a one-off SLA lab
+  nodes_subnet_id        = local.f.nodes_subnet_id
+  acr_id                 = local.f.acr_id
+  key_vault_id           = local.f.key_vault_id
+  dns_zone_id            = local.f.dns_zone_id
+  tenant_id              = local.f.tenant_id
+  admin_group_object_ids = [local.f.admin_group_object_id]
 
-  default_node_pool {
-    name                        = "system"
-    vm_size                     = var.system_vm_size
-    node_count                  = 1
-    os_disk_size_gb             = 30 # shrink from the 128 GB default
-    os_sku                      = "Ubuntu"
-    temporary_name_for_rotation = "systmp"
-  }
-
-  identity {
-    type = "SystemAssigned"
-  }
-
-  # Azure CNI Overlay with the Cilium dataplane (network policies; AKS default for new clusters).
-  network_profile {
-    network_plugin      = "azure"
-    network_plugin_mode = "overlay"
-    network_data_plane  = "cilium"
-    load_balancer_sku   = "standard"
-  }
-
-  # Keyless pod identity + no shared cluster secret.
-  oidc_issuer_enabled       = true
-  workload_identity_enabled = true
-
-  # Entra-integrated auth + Azure RBAC, local accounts disabled (PLAN: identity is the perimeter).
-  local_account_disabled = true
-  azure_active_directory_role_based_access_control {
-    azure_rbac_enabled     = true
-    admin_group_object_ids = var.admin_group_object_ids
-  }
-
-  tags = local.tags
-}
-
-# Spot app pool — autoscale 0-3. Budget is computed at NON-Spot price; Spot is a bonus.
-resource "azurerm_kubernetes_cluster_node_pool" "apps" {
-  count = var.enable_apps_pool ? 1 : 0
-
-  name                  = "apps"
-  kubernetes_cluster_id = azurerm_kubernetes_cluster.primary.id
-  vm_size               = var.apps_vm_size
-  os_disk_size_gb       = 30
-
-  priority        = "Spot"
-  eviction_policy = "Delete"
-  spot_max_price  = -1 # pay up to the on-demand price (never evicted on price)
-
-  auto_scaling_enabled = true
-  min_count            = var.apps_min_count
-  max_count            = var.apps_max_count
-
-  node_labels = { "kubernetes.azure.com/scalesetpriority" = "spot" }
-  node_taints = ["kubernetes.azure.com/scalesetpriority=spot:NoSchedule"]
-
-  tags = local.tags
+  platform_vm_size     = var.platform_vm_size
+  platform_node_count  = var.platform_node_count
+  enable_workload_pool = var.enable_workload_pool
+  workload_vm_size     = var.workload_vm_size
+  workload_min_count   = var.workload_min_count
+  workload_max_count   = var.workload_max_count
+  enable_fallback_pool = var.enable_fallback_pool
+  os_disk_size_gb      = var.os_disk_size_gb
 }
 
 output "cluster_name" {
-  value = azurerm_kubernetes_cluster.primary.name
+  value = module.aks.cluster_name
 }
 
 output "resource_group" {
-  value = azurerm_resource_group.primary.name
+  value = module.aks.resource_group
 }
 
 output "get_credentials" {
-  description = "Fetch kubeconfig (Entra-gated)."
-  value       = "az aks get-credentials -g ${azurerm_resource_group.primary.name} -n ${azurerm_kubernetes_cluster.primary.name} --overwrite-existing"
+  value = module.aks.get_credentials
+}
+
+output "workload_identity_client_ids" {
+  value = module.aks.workload_identity_client_ids
 }

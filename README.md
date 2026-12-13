@@ -1,9 +1,18 @@
-# azure-cloud-platform — ephemeral AKS lab (Enterprise + Startup)
+# ☁️ azure-cloud-platform — ephemeral AKS lab (Enterprise + Startup)
+
+[![Docs](https://img.shields.io/badge/docs-docs.kanmegne.com-2e7d32?logo=readthedocs&logoColor=white)](https://docs.kanmegne.com)
+[![Terraform Plan](https://github.com/cloudkanmegnelab/azure-cloud-platform/actions/workflows/terraform-plan.yml/badge.svg)](https://github.com/cloudkanmegnelab/azure-cloud-platform/actions/workflows/terraform-plan.yml)
+[![Deploy Docs](https://github.com/cloudkanmegnelab/azure-cloud-platform/actions/workflows/deploy-docs.yml/badge.svg)](https://github.com/cloudkanmegnelab/azure-cloud-platform/actions/workflows/deploy-docs.yml)
+[![IaC: Terraform](https://img.shields.io/badge/IaC-Terraform-7B42BC?logo=terraform&logoColor=white)](https://www.terraform.io/)
+[![Azure AKS](https://img.shields.io/badge/Azure-AKS-0078D4?logo=microsoftazure&logoColor=white)](https://azure.microsoft.com/products/kubernetes-service)
+[![idle cost](https://img.shields.io/badge/idle%20cost-~%E2%82%AC5%2Fmo-success)](docs/adr/0004-cost-and-budget-model.md)
 
 > A **hybrid, ephemeral Azure Kubernetes Service platform** — destroyed after every ~8h session and
 > recreated on demand by Terraform, so infra costs ≈ €0 when idle (**≤30 € infra + ≤20 € tokens/mo**).
 > *"Détruire plutôt qu'arrêter : ce qui n'existe pas ne coûte rien."* The cloud-native / GitOps /
 > SRE / FinOps mastery lab for a **Software Engineer — Cloud & AI Platform Engineering** profile.
+
+📘 **Live docs → [docs.kanmegne.com](https://docs.kanmegne.com)** · 🏢 **Org → [cloudkanmegnelab](https://github.com/cloudkanmegnelab)**
 
 **Start here:** [`docs/00-master-plan.md`](docs/00-master-plan.md) — the canonical overview.
 Roadmap: [`docs/learning-roadmap.md`](docs/learning-roadmap.md) · role coverage:
@@ -48,6 +57,7 @@ Two separate budgets (infra ≤30 €, tokens ≤20 €) with alerts 20/25/30; *
 Log Analytics / Defender OFF**; Spot workload pool + on-demand platform pool; 30–64 GB Standard SSD
 disks. The real guard is **`down.sh` + `nightly-destroy@21h` + `check-orphans`** — alerts only warn.
 
-> **Status: scaffolding.** Docs + skeleton + lifecycle scripts done. Next: Terraform
-> bootstrap/foundation + `modules/aks`, then CI (OIDC · terraform-plan · nightly-destroy · cost-report).
-> **Nothing is applied — current cost = €0.**
+> **Status:** foundation **applied** (landing zone — ACR · Key Vault · DNS delegated `azlab.kanmegne.com` ·
+> Entra OIDC · budgets) · CI live · docs at [docs.kanmegne.com](https://docs.kanmegne.com).
+> **~€5/mo permanent, €0 nodes** (no cluster running). Next: **S3** — first ephemeral cluster.
+> Session logs: [`docs/sessions/`](docs/sessions/).

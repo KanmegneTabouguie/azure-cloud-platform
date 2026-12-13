@@ -15,7 +15,7 @@ variable "resource_group_name" {
 
 variable "github_repo" {
   type        = string
-  default     = "KanmegneTabouguie/azure-cloud-platform"
+  default     = "cloudkanmegnelab/azure-cloud-platform"
   description = "owner/repo — the OIDC federation subject binds to this (main + PRs)."
 }
 

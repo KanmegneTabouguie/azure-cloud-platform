@@ -5,9 +5,9 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Azure Cloud Platform',
   tagline: 'Ephemeral AKS lab — Cloud / Platform / SRE / AI mastery',
-  url: 'https://KanmegneTabouguie.github.io',
+  url: 'https://cloudkanmegnelab.github.io',
   baseUrl: '/azure-cloud-platform/',
-  organizationName: 'KanmegneTabouguie',
+  organizationName: 'cloudkanmegnelab',
   projectName: 'azure-cloud-platform',
 
   // Our .md are docs-as-code, not authored for MDX → CommonMark avoids the <placeholder> gotcha.
@@ -28,7 +28,7 @@ const config: Config = {
           routeBasePath: '/', // docs-only site
           sidebarPath: './sidebars.ts',
           editUrl:
-            'https://github.com/KanmegneTabouguie/azure-cloud-platform/tree/main/',
+            'https://github.com/cloudkanmegnelab/azure-cloud-platform/tree/main/',
         },
         blog: false,
         theme: {customCss: './src/css/custom.css'},
@@ -42,7 +42,7 @@ const config: Config = {
       items: [
         {type: 'docSidebar', sidebarId: 'docs', position: 'left', label: 'Docs'},
         {
-          href: 'https://github.com/KanmegneTabouguie/azure-cloud-platform',
+          href: 'https://github.com/cloudkanmegnelab/azure-cloud-platform',
           label: 'GitHub',
           position: 'right',
         },

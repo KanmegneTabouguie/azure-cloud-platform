@@ -56,7 +56,7 @@ kubectl get nodes
 ## 6. Monter la pipeline CI/CD (le prochain gros morceau)
 Objectif : **GitHub Actions + OIDC (zéro secret Azure dans Git)**. Les pièces (à créer dans `.github/workflows/`) :
 1. **Federation OIDC** (une fois, dans `bootstrap/`) : une **App Registration Entra** + **federated credential**
-   liée au repo GitHub (`repo:KanmegneTabouguie/azure-cloud-platform:ref:refs/heads/main` + sur les PR) →
+   liée au repo GitHub (`repo:cloudkanmegnelab/azure-cloud-platform:ref:refs/heads/main` + sur les PR) →
    le workflow s'authentifie **sans secret** via `azure/login@v2` (`client-id`/`tenant-id`/`subscription-id` en *vars*, pas secrets).
 2. **`terraform-plan.yml`** (sur PR) : `terraform init/validate/plan` → commente le plan sur la PR.
 3. **`lab-up.yml`** / **`lab-down.yml`** (workflow_dispatch) : `./scripts/up.sh <profile>` / `down.sh` — démarrer/détruire à la demande.

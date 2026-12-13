@@ -5,8 +5,8 @@ import type * as Preset from '@docusaurus/preset-classic';
 const config: Config = {
   title: 'Azure Cloud Platform',
   tagline: 'Ephemeral AKS lab — Cloud / Platform / SRE / AI mastery',
-  url: 'https://cloudkanmegnelab.github.io',
-  baseUrl: '/azure-cloud-platform/',
+  url: 'https://docs.kanmegne.com',
+  baseUrl: '/',
   organizationName: 'cloudkanmegnelab',
   projectName: 'azure-cloud-platform',
 

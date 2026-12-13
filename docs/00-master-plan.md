@@ -9,7 +9,7 @@ sidebar_position: 1
 > **Canonical overview** of the ephemeral AKS lab. Detail lives in sibling docs:
 > [learning roadmap](./learning-roadmap.md) · [role matrix](./role-competency-matrix.md) ·
 > ADRs [0001 cadrage](./adr/0001-cadrage-decisions.md) · [0002 three substrates](./adr/0002-three-substrates.md) ·
-> [0003 hybrid AKS architecture](./adr/0003-hybrid-aks-architecture.md) · [0004 cost & budget](./adr/0004-cost-and-budget-model.md).
+> [0003 hybrid AKS architecture](./adr/0003-hybrid-aks-architecture.md) · [0004 cost & budget](./adr/0004-cost-and-budget-model.md) · [0005 workload delivery & repo topology](./adr/0005-workload-delivery-and-repo-topology.md).
 > Operator reference: [operator-notes](./operator-notes.md).
 
 ## Context
